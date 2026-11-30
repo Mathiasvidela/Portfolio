@@ -2,8 +2,8 @@
 import { useRef } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { usePortfolioMotion } from './lib/usePortfolioMotion';
+import { useSurfaceMotion } from './lib/useSurfaceMotion';
 import Navbar from './components/Navbar';
-import SectionTransition from './components/SectionTransition';
 import Hero from './components/Hero';
 import About from './components/About';
 import TechStack from './components/TechStack';
@@ -18,19 +18,22 @@ function Portfolio() {
   const root = useRef(null);
   const { language } = useLanguage();
   usePortfolioMotion(root, language);
+  useSurfaceMotion(root, language);
   return (
     <MotionConfig reducedMotion="user">
       <div ref={root} className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30 selection:text-white">
         <Navbar />
         <main>
           <Hero />
-          <SectionTransition />
           <About />
           <TechStack />
           <Experience />
-          <Education />
-          <SectionTransition />
-          <Contact />
+          <div className="education-backdrop">
+            <Education />
+          </div>
+          <div className="contact-backdrop">
+            <Contact />
+          </div>
         </main>
         <Footer />
       </div>

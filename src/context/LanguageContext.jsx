@@ -1,10 +1,12 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 import { translations } from '../constants/translations';
 
 const LanguageContext = createContext(undefined);
 
 export const LanguageProvider = ({ children }) => {
     const [language, setLanguage] = useState('es'); // Default to Spanish as requested
+
+    useEffect(() => { document.documentElement.lang = language; }, [language]);
 
     const value = {
         language,

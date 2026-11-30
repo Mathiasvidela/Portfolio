@@ -21,6 +21,7 @@ export const translations = {
         about: {
             titlePart1: 'Building the future',
             titlePart2: 'with Code and Architecture.',
+            detailCaption: 'Behind the code · CineMatch connects preferences, recommendations and a personal watchlist.',
             description: 'As a backend developer, I enjoy turning ideas into digital products that solve real problems. I care about understanding each project, contributing solutions, and taking part in its development from the initial idea through to the final result.',
             imageAlt: 'Code key',
             keyAction: 'Rotate the 3D code key',
@@ -48,6 +49,8 @@ export const translations = {
             showProject: 'Show project',
             previous: 'Previous project',
             next: 'Next project',
+            previousShort: 'Previous',
+            nextShort: 'Next',
             solution: 'The problem and the solution',
             tools: 'Built with',
             liveDemo: 'Live demo',
@@ -178,6 +181,7 @@ export const translations = {
         about: {
             titlePart1: 'Construyendo el futuro',
             titlePart2: 'con Código y Arquitectura.',
+            detailCaption: 'Detrás del código · CineMatch conecta preferencias, recomendaciones y una lista personal.',
             description: 'Como desarrollador backend, me gusta transformar ideas en productos digitales que resuelvan problemas reales. Me interesa comprender cada proyecto, aportar soluciones y participar en su desarrollo desde la idea inicial hasta el resultado final.',
             imageAlt: 'Tecla de código',
             keyAction: 'Girar la tecla de código en 3D',
@@ -205,6 +209,8 @@ export const translations = {
             showProject: 'Mostrar proyecto',
             previous: 'Proyecto anterior',
             next: 'Proyecto siguiente',
+            previousShort: 'Anterior',
+            nextShort: 'Siguiente',
             solution: 'El problema y la solución',
             tools: 'Construido con',
             liveDemo: 'Ver web',

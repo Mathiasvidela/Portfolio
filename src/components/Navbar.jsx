@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Globe } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { useLanguage } from '../context/LanguageContext';
@@ -7,15 +8,64 @@ import { useLanguage } from '../context/LanguageContext';
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState(null);
+    const linksRef = useRef(null);
+    const markerRef = useRef(null);
     const { t, language, setLanguage } = useLanguage();
 
     useEffect(() => {
-        const handleScroll = () => {
+        let frame = 0;
+        const sections = ['about', 'tech', 'projects', 'contact'].map(id => document.getElementById(id));
+        const update = () => {
+            frame = 0;
             setIsScrolled(window.scrollY > 50);
+            const readingLine = Math.min(window.innerHeight * .3, 240);
+            let current = null;
+            sections.forEach(section => {
+                if (section && section.getBoundingClientRect().top <= readingLine) current = section.id;
+            });
+            setActiveSection(current);
         };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        const observer = new ResizeObserver(schedule);
+        observer.observe(document.querySelector('main'));
+        schedule();
+        return () => {
+            cancelAnimationFrame(frame);
+            observer.disconnect();
+            window.removeEventListener('scroll', schedule);
+            window.removeEventListener('resize', schedule);
+        };
     }, []);
+
+    useLayoutEffect(() => {
+        const node = linksRef.current, marker = markerRef.current;
+        let disposed = false;
+        const positionMarker = () => {
+            if (disposed) return;
+            const link = activeSection && node.querySelector(`[href="#${activeSection}"]`);
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            gsap.to(marker, {
+                x: link ? link.offsetLeft + (link.offsetWidth - 18) / 2 : 0,
+                opacity: link ? 1 : 0, duration: reduced ? 0 : .4,
+                ease: 'power3.out', overwrite: true,
+            });
+        };
+        const observer = new ResizeObserver(positionMarker);
+        observer.observe(node);
+        document.fonts.ready.then(positionMarker);
+        positionMarker();
+        return () => { disposed = true; observer.disconnect(); gsap.killTweensOf(marker); };
+    }, [activeSection, language]);
+
+    useEffect(() => {
+        if (!isMobileMenuOpen) return;
+        const close = event => { if (event.key === 'Escape') setIsMobileMenuOpen(false); };
+        window.addEventListener('keydown', close);
+        return () => window.removeEventListener('keydown', close);
+    }, [isMobileMenuOpen]);
 
     const navLinks = [
         { name: t.nav.about, href: '#about' },
@@ -33,26 +83,30 @@ const Navbar = () => {
             className={cn(
                 'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out',
                 isScrolled
-                    ? 'bg-background/80 backdrop-blur-md py-4 border-b border-foreground/10'
+                    ? 'bg-background/80 backdrop-blur-md py-3 border-b border-foreground/10'
                     : 'bg-transparent py-6'
             )}
         >
             <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
-                <a href="#" className="text-2xl font-heading font-bold tracking-tighter text-foreground">
+                <a href="#home" className="text-2xl font-heading font-bold tracking-tighter text-foreground">
                     MV<span className="text-primary">.</span>
                 </a>
 
                 {/* Desktop Menu */}
                 <div className="hidden md:flex items-center space-x-8">
+                    <div ref={linksRef} className="nav-links">
+                    <span ref={markerRef} className="nav-marker" aria-hidden="true" />
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
                             href={link.href}
-                            className="text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-primary"
+                            aria-current={activeSection === link.href.slice(1) ? 'location' : undefined}
+                            className="nav-link text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-primary"
                         >
                             {link.name}
                         </a>
                     ))}
+                    </div>
 
                     <div className="flex items-center gap-2 border-l border-foreground/10 pl-6">
                         <button
@@ -68,7 +122,7 @@ const Navbar = () => {
                     <a
                         href="/resume/CV-Mathias-Videla.pdf"
                         download="CV_Mathias_Videla.pdf"
-                        className={cn('rounded-lg px-4 py-2 text-sm font-medium transition-colors', isScrolled ? 'bg-foreground text-background hover:bg-foreground/90' : 'border border-white/55 text-white hover:bg-white hover:text-[#080b16]')}
+                        className={cn('rounded-lg px-4 py-2 text-sm font-medium transition-colors', isScrolled ? 'bg-foreground text-background hover:bg-foreground/90' : 'border border-white/55 text-white hover:bg-white hover:text-background')}
                     >
                         {t.nav.resume}
                     </a>
@@ -98,7 +152,7 @@ const Navbar = () => {
             {/* Mobile Menu */}
             <AnimatePresence>
                 {isMobileMenuOpen && (
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
@@ -109,7 +163,8 @@ const Navbar = () => {
                                 <a
                                     key={link.name}
                                     href={link.href}
-                                    className="text-lg font-medium text-muted-foreground hover:text-primary"
+                                    aria-current={activeSection === link.href.slice(1) ? 'location' : undefined}
+                                    className="mobile-nav-link text-lg font-medium text-muted-foreground hover:text-primary"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                 >
                                     {link.name}
@@ -123,7 +178,7 @@ const Navbar = () => {
                                 {t.nav.downloadResume}
                             </a>
                         </div>
-                    </motion.div>
+                    </Motion.div>
                 )}
             </AnimatePresence>
         </nav>
