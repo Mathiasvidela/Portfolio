@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import MotionTitle from './MotionTitle';
 import {useState,useLayoutEffect,useRef} from 'react';
 import {gsap} from 'gsap';
@@ -23,6 +24,6 @@ export default function Experience(){
  <div className="shell projects__grid"><header><p className="eyebrow mono" data-reveal>{language==='es'?'Proyectos seleccionados':'Selected projects'}</p><MotionTitle>{language==='es'?'Trabajo con intención.':'Work with intention.'}</MotionTitle><p data-reveal>{language==='es'?'Diseño y desarrollo de productos digitales claros, útiles y bien construidos.':'Designing and building clear, useful, well-crafted digital products.'}</p></header>
  <div className="project-list" data-reveal-group>{projects.map((project,i)=><article key={project.github} className={active===i?'project is-open':'project'}>
  <button className="project__trigger" onClick={()=>setActive(active===i?null:i)} aria-expanded={active===i} aria-controls={'project-detail-'+i}><span className="mono project__index">{String(i+1).padStart(2,'0')}</span><span className="project__name">{names[i]}</span><span className="mono project__category">{project.role}</span><img src="/figma/d6c2e.svg" alt=""/></button>
- <div className="project__detail" id={'project-detail-'+i} hidden={active!==i}><p>{project.description}</p><p className="mono">{project.tech.join(' · ')}</p><div>{project.url&&<a href={project.url} target="_blank" rel="noreferrer">{t.experience.liveDemo} ↗</a>}<a href={project.github} target="_blank" rel="noreferrer">{t.experience.sourceCode} ↗</a></div></div>
+ <div className="project__detail" id={'project-detail-'+i} hidden={active!==i}><p>{project.description}</p><p className="mono">{project.tech.join(' · ')}</p><div>{project.url&&<a href={project.url} target="_blank" rel="noreferrer">{t.experience.liveDemo} <ArrowUpRight size={16} aria-hidden="true" /></a>}<a href={project.github} target="_blank" rel="noreferrer">{t.experience.sourceCode} <ArrowUpRight size={16} aria-hidden="true" /></a></div></div>
  </article>)}</div></div><ScrollImage className="projects__architecture" src="/figma/ece33.png" alt="" loading="lazy"/><RoleStrip /></section>;
 }

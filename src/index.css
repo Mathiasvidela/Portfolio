@@ -144,13 +144,13 @@ nav .container { max-width:1536px; }
 .project__detail { overflow:hidden; padding:20px 0; font-size:14px; color:var(--text-secondary); line-height:1.65; }
 .project__detail .mono { font-size:11px; margin-top:15px; }
 .project__detail > div { display:flex; gap:28px; margin-top:20px; }
-.project__detail a { border-bottom:1px solid currentColor; color:var(--text-dark); padding-block:10px; }
+.project__detail a { display:inline-flex; align-items:center; gap:6px; border-bottom:1px solid currentColor; color:var(--text-dark); padding-block:10px; }
 .projects__architecture { display:block; width:55.4%; height:clamp(140px,16.8vw,322px); object-fit:cover; object-position:top; margin-top:20px; }
 .role-strip { position:relative; background:var(--color-gray); color:var(--text-dark); padding-block:24px; overflow:hidden; }
 .role-strip__track { display:flex; width:max-content; animation:role-strip-loop 32s linear infinite; }
 .role-strip__group { display:flex; align-items:center; justify-content:space-around; flex-shrink:0; min-width:100vw; gap:clamp(40px,6vw,110px); padding-right:clamp(40px,6vw,110px); }
 .role-strip__group > span { display:flex; align-items:center; gap:clamp(28px,4vw,64px); white-space:nowrap; font-size:clamp(18px,1.85vw,36px); font-weight:500; }
-.role-strip b { font-weight:400; }
+.role-strip__arrow { width:1.1em; height:1.1em; flex:none; stroke-width:1.5; }
 @keyframes role-strip-loop { to { transform:translateX(-50%); } }
 @media(prefers-reduced-motion:reduce) {
  .role-strip__track { width:100%; }
@@ -209,7 +209,7 @@ nav .container { max-width:1536px; }
 :is(.hero__button,.glass-button,.contact-editorial__cta,.email-copy__button,.glass-pill)::before {content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(140px circle at var(--light-x) var(--light-y),rgba(var(--light-color),.16),transparent 75%);opacity:0;transition:opacity var(--duration-normal);}
 [data-light-active]::before,:is(.hero__button,.glass-button,.contact-editorial__cta,.email-copy__button):focus-visible::before {opacity:1;}
 .tech[data-vortex-active] .glass-pill::before {opacity:0;}
-.hero__button span,.glass-button > img,.contact-editorial__cta > svg {transition:transform var(--duration-normal) var(--ease-out);}
+.hero__button span,.hero__arrow,.glass-button > img,.contact-editorial__cta > svg {transition:transform var(--duration-normal) var(--ease-out);}
 :is(.hero__button,.glass-button,.contact-editorial__cta):focus-visible > :is(span,img,svg) {transform:translate(3px,-3px);}
 @media(hover:hover) and (pointer:fine) {
  .glass-pill:hover {box-shadow:inset 0 1px 8px #fff8,0 6px 14px #0004;}
@@ -246,7 +246,7 @@ footer { background:var(--surface-dark); }
  .about__copy {grid-row:1;}.about h2 {font-size:clamp(34px,10vw,58px);}
  .about__copy > p {font-size:14px;line-height:1.6;}
  .principles {gap:0;}.principles span {font-size:9px;}.principles li {gap:8px;flex-direction:column;align-items:start;}.principles img {transform:none;}
- .about .glass-button {font-size:12px;}
+ .about .glass-button {display:flex;width:fit-content;margin-inline:auto;font-size:12px;}
  .terminal {width:min(90%,400px);margin-inline:auto;}.terminal__code {font-size:clamp(8px,2.5vw,12px);}
  .terminal__bar > span {font-size:8px;}.terminal__halo--3 {transform:translate3d(-40px,40px,-60px);}
  .tech__heading {display:block;}.tech h2 {font-size:clamp(32px,8.5vw,62px);}.tech__heading > p {font-size:12px;margin-top:28px;max-width:280px;}
@@ -270,4 +270,4 @@ footer { background:var(--surface-dark); }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation:none!important;transition:none!important;}.glass-button:hover,.hero__button:hover,.hero__button:focus-visible{transform:none;}}
 @media(prefers-reduced-motion:reduce){.tech {min-height:0;}.tech__vortex {display:none;}}
-@media(prefers-reduced-motion:reduce){.contact-link .contact-link__label,.contact-link .contact-link__label img,.contact-link > img,.hero__button span,.glass-button > img,.contact-editorial__cta > svg {transform:none!important;}}
+@media(prefers-reduced-motion:reduce){.contact-link .contact-link__label,.contact-link .contact-link__label img,.contact-link > img,.hero__button span,.hero__arrow,.glass-button > img,.contact-editorial__cta > svg {transform:none!important;}}

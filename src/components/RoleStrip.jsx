@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function RoleStrip() {
@@ -11,7 +12,7 @@ export default function RoleStrip() {
         <p className="sr-only">{phrases.join(' · ')}</p>
         <div className="role-strip__track" aria-hidden="true">
             {[0, 1].map(copy => <div className="role-strip__group" key={copy}>
-                {phrases.map(phrase => <span key={phrase}>{phrase}<b>↗</b></span>)}
+                {phrases.map(phrase => <span key={phrase}>{phrase}<ArrowUpRight className="role-strip__arrow" aria-hidden="true" /></span>)}
             </div>)}
         </div>
     </div>;
