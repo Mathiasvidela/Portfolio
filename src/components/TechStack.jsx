@@ -17,7 +17,6 @@ export default function TechStack() {
                         <span className="motion-word-mask" aria-hidden="true"><span data-title-word>{title}</span></span>
                         <span className="glass-type" aria-hidden="true"><span className="motion-word-mask"><span data-title-word data-glass-shine>Stack</span></span></span>
                     </h2>
-                    <p className="mono" data-reveal>{language === 'es' ? 'Herramientas y tecnologías para crear soluciones digitales eficientes, escalables y de calidad.' : 'Tools and technologies for efficient, scalable digital solutions.'}</p>
                 </header>
                 <div className="tech__groups" data-reveal-group>
                     {groups.map(([name, items]) => <div className="tech__row" key={name}>
